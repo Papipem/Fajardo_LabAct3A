@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -17,8 +17,8 @@ class NewsFeedScreen extends StatelessWidget {
       userName: 'Roben Juanatas',
       postContent: 'Kicking off the holiday season with ICpEP-NCR!',
       numOfLikes: 208,
-      postImagePath: 'assets/post_images/images.jpg',
-      avatarImagePath: 'assets/profile_images/juanatas.jpg',
+      postImagePath: 'https://picsum.photos/id/1062/800/500',
+      avatarImagePath: 'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
       date: 'December 2, 2026',
       showCommentPlaceholder: false,
     ),

@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -40,10 +41,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icons.explore_outlined,
             message: 'Discover conversations and stories from your community.',
           ),
-          _DestinationScreen(
-            icon: Icons.person_outline,
-            message: 'Your profile and activity will appear here.',
-          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {

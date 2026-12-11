@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'safe_image.dart';
 
 class Notification extends StatelessWidget {
   const Notification({
@@ -10,11 +11,15 @@ class Notification extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
+    this.imagePath,
+    this.icon,
   });
 
   final String name;
   final String post;
   final String description;
+  final String? imagePath;
+  final Widget? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +27,19 @@ class Notification extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(Icons.person, size: ScreenUtil().setSp(50), color: APP_PRIMARY),
+          if (icon != null)
+            SizedBox(
+              width: ScreenUtil().setWidth(50),
+              height: ScreenUtil().setHeight(50),
+              child: icon,
+            )
+          else
+            SafeAvatar(
+              name: name,
+              imageSource: imagePath,
+              radius: ScreenUtil().setSp(25),
+              backgroundColor: APP_PRIMARY,
+            ),
           SizedBox(width: ScreenUtil().setWidth(10)),
           Expanded(
             child: Column(
@@ -53,4 +70,15 @@ class Notification extends StatelessWidget {
       ),
     );
   }
+}
+
+class CustomInformation extends Notification {
+  const CustomInformation({
+    super.key,
+    required super.name,
+    required super.post,
+    required super.description,
+    String? imageUrl,
+    super.icon,
+  }) : super(imagePath: imageUrl);
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'safe_image.dart';
 
 class NewsFeedCard extends StatelessWidget {
   final String userName;
@@ -26,7 +27,7 @@ class NewsFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final postImagePath = this.postImagePath;
+    final postImagePath = this.postImagePath?.trim();
 
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -82,7 +83,8 @@ class NewsFeedCard extends StatelessWidget {
             ),
             SizedBox(height: ScreenUtil().setHeight(5)),
 
-            if (postImagePath != null) _PostImage(imagePath: postImagePath),
+            if (postImagePath != null && postImagePath.isNotEmpty)
+              _PostImage(imagePath: postImagePath),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -158,16 +160,10 @@ class _ProfileAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = userName.trim().isEmpty ? '?' : userName.trim()[0];
-    final avatarImagePath = imagePath;
-
-    return CircleAvatar(
+    return SafeAvatar(
+      name: userName,
+      imageSource: imagePath,
       backgroundColor: APP_LIGHT_PRIMARY,
-      foregroundColor: Colors.white,
-      backgroundImage: avatarImagePath == null
-          ? null
-          : AssetImage(avatarImagePath),
-      child: avatarImagePath == null ? Text(initial.toUpperCase()) : null,
     );
   }
 }
@@ -179,13 +175,25 @@ class _PostImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Image.asset(
-      imagePath,
+    return SizedBox(
       width: double.infinity,
       height: ScreenUtil().setHeight(180),
-      fit: BoxFit.cover,
+      child: SafeImage(source: imagePath),
     );
   }
+}
+
+class PostCard extends NewsFeedCard {
+  const PostCard({
+    super.key,
+    required super.userName,
+    required super.postContent,
+    super.numOfLikes,
+    String? imageUrl,
+    String? profileImageUrl,
+    super.showCommentPlaceholder,
+    required super.date,
+  }) : super(postImagePath: imageUrl, avatarImagePath: profileImageUrl);
 }
 
 class _PostActionButton extends StatelessWidget {
